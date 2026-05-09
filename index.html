@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Mother's Day ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-flower">🌸</div>
+        <p>Blooming something special...</p>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <!-- AMBIENT -->
+    <div id="petals-layer"></div>
+    <div id="particles-layer"></div>
+
+    <!-- MUSIC (single audio, never destroyed) -->
+    <button id="music-btn" aria-label="Toggle Music"><span>🔊</span></button>
+    <audio id="bg-music" loop preload="none">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=soft-piano-100-bpm-121529.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PAGE DOTS -->
+    <div class="page-dots">
+        <div class="dot active" data-page="0"></div>
+        <div class="dot" data-page="1"></div>
+        <div class="dot" data-page="2"></div>
+        <div class="dot" data-page="3"></div>
+        <div class="dot" data-page="4"></div>
+        <div class="dot" data-page="5"></div>
+    </div>
+
+    <!-- ═══════ ALL PAGES IN ONE FILE ═══════ -->
+
+    <!-- PAGE 0: INTRO -->
+    <section class="page active" data-index="0">
+        <div class="intro-bg"></div>
+        <div class="intro-content" data-anim="fade-up">
+            <p class="intro-pre poppins">a love letter for you</p>
+            <h1 class="great-vibes glow-text">Happy Mother's Day ❤️</h1>
+            <p class="intro-sub playfair">"Everything beautiful in me grew because of you."</p>
+            <button class="btn-magic poppins" onclick="goPage(1, true)"><span>Open Letter</span> <span>✉️</span></button>
+        </div>
+        <div class="butterfly b1">🦋</div>
+        <div class="butterfly b2">🦋</div>
+    </section>
+
+    <!-- PAGE 1: ENVELOPE -->
+    <section class="page" data-index="1">
+        <h2 class="sec-heading great-vibes">A Letter For You</h2>
+        <div id="envelope-scene">
+            <div id="envelope">
+                <div class="env-back"></div>
+                <div class="env-letter" id="env-letter">
+                    <div class="letter-paper">
+                        <p class="letter-body" id="letter-body"></p>
+                        <p class="letter-sign great-vibes" id="letter-sign" style="opacity:0;transform:translateY(10px);transition:all 0.8s ease">— With all my love ❤️</p>
+                    </div>
+                </div>
+                <div class="env-front"></div>
+                <div class="env-flap" id="env-flap"></div>
+                <div id="wax-seal">💖</div>
+            </div>
+            <p class="env-hint poppins" id="env-hint">Tap the seal to open ✨</p>
+        </div>
+        <button class="btn-next poppins" id="env-next" style="opacity:0;pointer-events:none" onclick="goPage(2)">Next ✨</button>
+    </section>
+
+    <!-- PAGE 2: LITTLE THINGS -->
+    <section class="page" data-index="2">
+        <h2 class="sec-heading great-vibes">The Little Things</h2>
+        <div class="thanks-cards">
+            <div class="thank-card glass" data-anim="float-in" style="--d:0.1s"><span class="tc-emoji">🌙</span><p>Thank you for every sleepless night.</p></div>
+            <div class="thank-card glass" data-anim="float-in" style="--d:0.3s"><span class="tc-emoji">💫</span><p>Thank you for always believing in me.</p></div>
+            <div class="thank-card glass" data-anim="float-in" style="--d:0.5s"><span class="tc-emoji">💝</span><p>Thank you for every small sacrifice.</p></div>
+            <div class="thank-card glass" data-anim="float-in" style="--d:0.7s"><span class="tc-emoji">🌸</span><p>Thank you for loving me endlessly.</p></div>
+        </div>
+        <button class="btn-next poppins" onclick="goPage(3)">Next 📷</button>
+    </section>
+
+    <!-- PAGE 3: SCRAPBOOK -->
+    <section class="page" data-index="3">
+        <h2 class="sec-heading great-vibes">Memories We Made</h2>
+        <div class="scrapbook">
+            <div class="scrap-photo rot-l" data-anim="pop-in" style="--d:0.1s">
+                <div class="tape tape-pink"></div>
+                <img src="img/photo1.jpg" alt="Memory 1">
+                <p class="scrap-note great-vibes">Making me smile 🌸</p>
+                <div class="sticker s1">💖</div>
+            </div>
+            <div class="scrap-photo rot-r" data-anim="pop-in" style="--d:0.3s">
+                <div class="tape tape-yellow"></div>
+                <img src="img/photo2.jpg" alt="Memory 2">
+                <p class="scrap-note great-vibes">Favorite moments ✨</p>
+                <div class="sticker s2">✨</div>
+            </div>
+            <div class="scrap-photo rot-l2" data-anim="pop-in" style="--d:0.5s">
+                <div class="tape tape-blue"></div>
+                <img src="img/photo3.jpg" alt="Memory 3">
+                <p class="scrap-note great-vibes">My happy place 🦋</p>
+                <div class="sticker s3">🦋</div>
+            </div>
+            <div class="scrap-photo rot-r2" data-anim="pop-in" style="--d:0.7s">
+                <div class="tape tape-lav"></div>
+                <img src="img/photo4.jpg" alt="Memory 4">
+                <p class="scrap-note great-vibes">Forever my best friend 💕</p>
+                <div class="sticker s4">💕</div>
+            </div>
+        </div>
+        <button class="btn-next poppins" onclick="goPage(4)">Next 💖</button>
+    </section>
+
+    <!-- PAGE 4: REASONS -->
+    <section class="page" data-index="4">
+        <h2 class="sec-heading great-vibes">Why You're Special</h2>
+        <p class="sec-sub poppins">Tap a card to flip it ✨</p>
+        <div class="reasons-grid">
+            <div class="reason-card" onclick="this.classList.toggle('flipped')"><div class="rc-inner"><div class="rc-front glass">Caring ❤️</div><div class="rc-back glass">Always putting everyone first.</div></div></div>
+            <div class="reason-card" onclick="this.classList.toggle('flipped')"><div class="rc-inner"><div class="rc-front glass">Strong 💪</div><div class="rc-back glass">The pillar of our family.</div></div></div>
+            <div class="reason-card" onclick="this.classList.toggle('flipped')"><div class="rc-inner"><div class="rc-front glass">Beautiful 🌸</div><div class="rc-back glass">Inside and out, always.</div></div></div>
+            <div class="reason-card" onclick="this.classList.toggle('flipped')"><div class="rc-inner"><div class="rc-front glass">Supportive ✨</div><div class="rc-back glass">My biggest cheerleader.</div></div></div>
+            <div class="reason-card" onclick="this.classList.toggle('flipped')"><div class="rc-inner"><div class="rc-front glass">My Safe Place 🏡</div><div class="rc-back glass">Home is wherever you are.</div></div></div>
+        </div>
+        <button class="btn-next poppins" onclick="goPage(5)">One Last Thing ✨</button>
+    </section>
+
+    <!-- PAGE 5: FINALE -->
+    <section class="page" data-index="5">
+        <div id="finale-overlay"></div>
+        <div id="finale-content">
+            <p class="finale-pre poppins" data-anim="fade-up">One last thing...</p>
+            <div id="hold-btn"><div id="hold-ring"></div><span>Press &amp; Hold ❤️</span></div>
+            <div id="finale-reveal" class="hidden-reveal">
+                <div class="portrait-wrap">
+                    <div id="crown-anim">👑</div>
+                    <div class="portrait-circle"><img src="img/portrait.png" alt="My Queen"></div>
+                </div>
+                <h1 class="finale-text great-vibes glow-text">Forever My Queen ❤️</h1>
+                <p class="finale-sub poppins">Thank you for everything, Mom.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
